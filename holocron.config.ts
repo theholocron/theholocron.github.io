@@ -1,8 +1,9 @@
 import type { HolocronConfig } from "@theholocron/cli";
 import { defineConfig } from "@theholocron/cli";
-import { node } from "@theholocron/holocron-config";
+import { compose, withCapabilities } from "@theholocron/cli/presets";
 
-const preset = node();
+const { withNode } = withCapabilities;
+const preset = compose(withNode());
 export default defineConfig({
 	...preset,
 	description: "The Holocron Archives.",
@@ -12,7 +13,7 @@ export default defineConfig({
 		teams: [{ slug: "gatekeepers", permission: "maintain" }],
 		topics: ["astro", "docs", "starlight"],
 	},
-	tasks: ["lint", "review", "stale", "greetings", "typecheck", "audit", "dependencies", "bookkeeping"],
+	tasks: ["lint:code", "typecheck", "measure:bundle", "scan:secrets", "mark-stale", "greet", "update-deps", "label"],
 	providers: {
 		...preset.providers,
 		secrets: "github",
